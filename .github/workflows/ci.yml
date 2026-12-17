@@ -19,3 +19,7 @@ jobs:
         run:  pip install -r requirements-dev.txt
       - name: Run automated tests
         run:  python -m pytest tests/test_ci_smoke.py -v
+      - name: Build backend Docker image
+        run:  docker build -t smartdoc-backend:latest .
+      - name: Build frontend Docker image
+        run:  docker build -t smartdoc-frontend:latest ./frontend
