@@ -42,6 +42,7 @@ function App() {
   const [errorMessage, setErrorMessage] = useState("");
 
   const [activeView, setActiveView] = useState("dashboard");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [question, setQuestion] = useState("");
   const [messages, setMessages] = useState([]);
@@ -286,9 +287,10 @@ function App() {
     "text-orange-600 bg-orange-100",
   ];
 
-  function navigateTo(view) {
-    setActiveView(view);
-  }
+ function navigateTo(view) {
+  setActiveView(view);
+  setMobileMenuOpen(false);
+}
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800">
@@ -383,6 +385,41 @@ function App() {
 
         </aside>
 
+{/* Mobile Navigation */}
+{mobileMenuOpen && (
+  <div className="fixed top-20 left-0 right-0 z-50 bg-slate-950 text-white p-5 shadow-xl md:hidden">
+    <nav className="space-y-2">
+
+      <button
+        onClick={() => navigateTo("dashboard")}
+        className="flex items-center gap-3 w-full p-3 rounded-xl hover:bg-slate-800"
+      >
+        <LayoutDashboard size={19} />
+        Dashboard
+      </button>
+
+      <button
+        onClick={() => navigateTo("documents")}
+        className="flex items-center gap-3 w-full p-3 rounded-xl hover:bg-slate-800"
+      >
+        <FileText size={19} />
+        Documents
+      </button>
+
+      <button
+        onClick={() => navigateTo("assistant")}
+        className="flex items-center gap-3 w-full p-3 rounded-xl hover:bg-slate-800"
+      >
+        <MessageSquare size={19} />
+        AI Assistant
+      </button>
+
+    </nav>
+  </div>
+)}
+
+{/* Main content */}
+
         {/* Main content */}
         <main className="flex-1 min-w-0">
 
@@ -390,7 +427,11 @@ function App() {
           <header className="h-20 bg-white border-b border-slate-200 flex items-center justify-between px-5 md:px-8">
 
             <div className="flex items-center gap-3">
-              <Menu className="md:hidden" />
+             <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="md:hidden p-2 rounded-lg hover:bg-slate-100">
+                <Menu size={24} />
+              </button>
 
               <div>
                 <h2 className="font-bold text-lg">
