@@ -9,3 +9,12 @@ frontend/node_modules
 frontend/dist
 Documents
 vector_store
+# Temporary exclusions - multimodal development
+extracted_content/
+multimodal_chunker.py
+sample_large_table.pdf
+sample_large_table_with_chart.pdf
+test_multimodal_extraction.py
+test_pdf_text_order.py
+test_pymupdf_table.py
+test_tokens
