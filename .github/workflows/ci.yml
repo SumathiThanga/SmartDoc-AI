@@ -10,4 +10,4 @@ jobs:
       - name: checkout source code
         uses: actions/checkout@v4
       - name: verify source code
-        uses: ls -la
+        run: ls -la
